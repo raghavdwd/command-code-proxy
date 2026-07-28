@@ -27,6 +27,42 @@ The proxy translates between OpenAI's standard API format and Command Code's int
 
 Paste the right block below into your coding agent to configure it for cmd-proxy.
 
+### For OpenCode (AI prompt — paste this into the chat)
+
+Copy this entire block and paste it into OpenCode's chat. It will configure itself:
+
+```
+You are setting up cmd-proxy — an OpenAI-compatible proxy that routes through a Command Code Go subscription.
+
+Follow these steps exactly:
+
+1. Check if cmd-proxy is already set up:
+   - Is there a `cmd-proxy` directory nearby?
+   - Is a server running on http://localhost:3030? (curl -s http://localhost:3030/)
+
+2. If NOT set up yet:
+   a. Clone or copy the cmd-proxy project to the current machine
+   b. Run `cd cmd-proxy && bun install` to install dependencies
+   c. Verify the user has run `cmd login` and has a `~/.commandcode/auth.json` file
+   d. Start the server: `bun src/index.ts` (runs on port 3030)
+   e. Verify it works: `curl http://localhost:3030/v1/models`
+
+3. Once the server is running, configure yourself to use it:
+   - Set `OPENAI_BASE_URL=http://localhost:3030/v1`
+   - Set `OPENAI_API_KEY=unused`
+   - Set default model to `deepseek/deepseek-v4-flash`
+   - (Or `deepseek-v4-flash` — the proxy accepts both)
+
+4. Test by asking the model a simple question.
+
+The proxy supports all open-source models from Command Code:
+deepseek/deepseek-v4-flash, deepseek/deepseek-v4-pro, moonshotai/Kimi-K2.5,
+moonshotai/Kimi-K2.6, Qwen/Qwen3.6-Max-Preview, Qwen/Qwen3.6-Plus,
+Qwen/Qwen3.7-Max, zai-org/GLM-5, zai-org/GLM-5.1, google/gemini-3.1-flash-lite,
+google/gemini-3.5-flash, MiniMaxAI/MiniMax-M2.5, MiniMaxAI/MiniMax-M2.7,
+stepfun/Step-3.5-Flash, xiaomi/mimo-v2.5, xiaomi/mimo-v2.5-pro
+```
+
 ### For Cursor
 
 ```
