@@ -1,0 +1,27 @@
+services:
+  cmd-proxy:
+    build: .
+    container_name: cmd-proxy
+    ports:
+      - "3030:3030"
+    environment:
+      # Override port (must match EXPOSE / ports above if changed)
+      CMD_PROXY_PORT: "3030"
+
+      # Auth – either mount ~/.commandcode (below) OR set this env var:
+      # COMMANDCODE_API_KEY: "cc-..."
+
+      # Optional: override the Command Code API base URL
+      # COMMANDCODE_API_BASE: "https://api.commandcode.ai"
+    volumes:
+      # Mount your Command Code credentials read-only.
+      # The bun user in the container has UID 1000 (home /home/bun).
+      # If your host UID differs, set COMMANDCODE_API_KEY instead.
+      - ~/.commandcode:/home/bun/.commandcode:ro
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://localhost:3030/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
